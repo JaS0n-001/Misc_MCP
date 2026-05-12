@@ -1,7 +1,5 @@
 # misc-mcp
 
-`misc-mcp` 是一个基于官方 `FastMCP` 运行时构建的模块化 MCP 服务。
-
 它主要面向 `stdio` 方式挂载到 agent，同时把应用层做得更正式、更容易维护：
 
 - 结构化服务配置
@@ -87,17 +85,6 @@ misc-mcp/
 
 当前项目会自动探测本机的这些本地工具：
 
-- `E:\ctftool\7-zip\7z.exe`
-- `E:\ctftool\bkcrack-1.8.1-win64\bkcrack.exe`
-- `E:\ctftool\autopsy\Tesseract-OCR\tesseract.exe`
-- `E:\ctftool\autopsy\gstreamer\1.0\x86_64\bin\libzbar-0.dll`
-- `E:\ctf tool\wireshark\tshark.exe`
-- `E:\ctf tool\wireshark\capinfos.exe`
-- `E:\ctftool\取证大师\FMP\Tools\FmScript\Scripts\Extends\内存镜像解析工具-专业版\x64\tools\vol.exe`
-- `E:\python\python.exe`
-- `E:\python\volatility-master\vol.py`
-- `E:\lovelemem\lovelymemluxe.exe`
-
 如果这些路径将来变了，可以用下面这些环境变量覆盖：
 
 - `MISC_MCP_TESSERACT_CMD`
@@ -111,43 +98,8 @@ misc-mcp/
 - `MISC_MCP_VOLATILITY2_SCRIPT`
 - `MISC_MCP_LOVELYMEM_EXE`
 
-## 启动服务
 
-```powershell
-& 'E:\ctftool\ctf-net\plugins\python3\python.exe' -B F:\misc_mcp\server.py
-```
 
-## 常用 CLI 命令
-
-查看健康检查和运行状态：
-
-```powershell
-& 'E:\ctftool\ctf-net\plugins\python3\python.exe' -B F:\misc_mcp\server.py --healthcheck
-```
-
-列出工具名称：
-
-```powershell
-& 'E:\ctftool\ctf-net\plugins\python3\python.exe' -B F:\misc_mcp\server.py --tool-names
-```
-
-查看所有工具说明：
-
-```powershell
-& 'E:\ctftool\ctf-net\plugins\python3\python.exe' -B F:\misc_mcp\server.py --list-tools
-```
-
-查看当前生效配置：
-
-```powershell
-& 'E:\ctftool\ctf-net\plugins\python3\python.exe' -B F:\misc_mcp\server.py --show-config
-```
-
-用 `streamable-http` 方式运行：
-
-```powershell
-& 'E:\ctftool\ctf-net\plugins\python3\python.exe' -B F:\misc_mcp\server.py --transport streamable-http --host 127.0.0.1 --port 8000
-```
 
 ## Agent 挂载说明
 
@@ -332,13 +284,13 @@ misc-mcp/
 ## 安装
 
 ```powershell
-& 'E:\ctftool\ctf-net\plugins\python3\python.exe' -m pip install -e F:\misc_mcp
+& 'E:\python.exe' -m pip install -e F:\misc_mcp
 ```
 
 可选额外依赖：
 
 ```powershell
-& 'E:\ctftool\ctf-net\plugins\python3\python.exe' -m pip install -e F:\misc_mcp[vision,blockchain,crypto,ai,archive,office]
+& 'E:\python.exe' -m pip install -e F:\misc_mcp[vision,blockchain,crypto,ai,archive,office]
 ```
 
 ## MCP 客户端配置示例
@@ -347,7 +299,7 @@ misc-mcp/
 {
   "mcpServers": {
     "miscmcp": {
-      "command": "E:\\ctftool\\ctf-net\\plugins\\python3\\python.exe",
+      "command": "E:\\python.exe",
       "args": ["-B", "F:\\misc_mcp\\server.py"],
       "cwd": "F:\\misc_mcp"
     }
