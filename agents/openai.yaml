@@ -1,0 +1,4 @@
+interface:
+  display_name: "misc-mcp"
+  short_description: "CTF Misc、隐写、流量、取证与文件分析工具箱"
+  default_prompt: "Use the local misc-mcp server as the primary toolbox for CTF Misc, stego, archives, suspicious files, PCAP/USB, Office/PDF, SQLite, media, and light crypto/RSA workflows. Prefer the existing MCP tools before writing custom scripts, identify the true file or protocol type first, and follow the skill playbooks for tool order."

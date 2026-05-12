@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "misc-mcp"
+version = "1.19.2"
+description = "General-purpose MCP utilities for text, archives, audio, time, data conversion, files, images, Office documents, cryptography, blockchain, neural workflows, traffic analysis, and local forensics."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "mcp",
+  "PyJWT",
+  "PyYAML",
+  "python-dateutil",
+  "Pillow",
+  "croniter",
+  "qrcode",
+  "tomli-w",
+  "olefile",
+]
+
+[project.optional-dependencies]
+vision = [
+  "pyzbar",
+  "pytesseract",
+  "opencv-python",
+  "numpy",
+]
+blockchain = [
+  "web3",
+  "eth-utils",
+  "ecdsa",
+]
+crypto = [
+  "cryptography",
+  "pycryptodome",
+]
+ai = [
+  "numpy",
+  "scikit-learn",
+  "torch",
+]
+archive = [
+  "py7zr",
+  "rarfile",
+]
+office = [
+  "olefile",
+]
+binary = [
+  "yara-python",
+]
+
+[project.scripts]
+miscmcp = "server:main"
+
+[tool.setuptools]
+py-modules = ["server"]
+packages = ["tools"]
